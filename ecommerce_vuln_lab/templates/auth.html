@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth">
+
+<h1>{{ mode }}</h1>
+
+<form method="POST">
+
+{% if mode == 'Register' %}
+    <label>Username</label>
+    <input name="username" required minlength="3">
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+{% else %}
+    <label>Username</label>
+    <input name="username" required>
+{% endif %}
+
+<label>Password</label>
+<input type="password" name="password" required minlength="6">
+
+<button class="btn">{{ mode }}</button>
+
+</form>
+
+{% if mode == 'Register' %}
+    <p>Already registered? <a href="/login">Login</a></p>
+{% else %}
+    <p>New user? <a href="/register">Create account</a></p>
+{% endif %}
+
+</div>
+
+{% endblock %}

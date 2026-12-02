@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <small>THE EVERYDAY COLLECTION</small>
+    <h1>Good finds.<br>Better everyday.</h1>
+    <p>Explore our latest collection of fashion, accessories and electronics.</p>
+    <a href="#products" class="btn">Shop Now</a>
+</section>
+
+<h2 id="products">Our Products</h2>
+
+<div class="categories">
+    <a href="/">All</a>
+    {% for c in cats %}
+        <a href="/?category={{ c.category }}">{{ c.category }}</a>
+    {% endfor %}
+</div>
+
+<div class="grid">
+
+{% for p in products %}
+
+<div class="card">
+    <a href="/product/{{ p.id }}" class="emoji">
+        {{ p.emoji }}
+    </a>
+
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+
+    <h3>₹{{ p.price }}</h3>
+
+    <form method="POST" action="/cart/add/{{ p.id }}">
+        <button class="btn">Add to Cart</button>
+    </form>
+
+    {% if session.get('user_id') %}
+    <form method="POST" action="/wishlist/toggle/{{ p.id }}">
+        <button class="secondary">♡ Wishlist</button>
+    </form>
+    {% endif %}
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

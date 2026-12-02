@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="detail">
+
+    <div class="product-image">{{ p.emoji }}</div>
+
+    <div>
+        <small>{{ p.category }}</small>
+        <h1>{{ p.name }}</h1>
+        <h2>₹{{ p.price }}</h2>
+        <p>{{ p.description }}</p>
+        <p>Available stock: {{ p.stock }}</p>
+
+        <form method="POST" action="/cart/add/{{ p.id }}">
+            <button class="btn">Add to Cart</button>
+        </form>
+
+        {% if session.get('user_id') %}
+        <form method="POST" action="/wishlist/toggle/{{ p.id }}">
+            <button class="secondary">Add to Wishlist</button>
+        </form>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

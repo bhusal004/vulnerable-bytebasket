@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="panel">
+    <h1>My Account</h1>
+    <h2>{{ u.username }}</h2>
+    <p>{{ u.email }}</p>
+    <a href="/orders" class="btn">My Orders</a>
+</div>
+
+{% endblock %}

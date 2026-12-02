@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<div class="panel">
+
+<h2>Add New Product</h2>
+
+<form method="POST" action="/admin/product">
+
+    <input name="name" placeholder="Product name" required>
+    <input name="category" placeholder="Category" required>
+    <input name="description" placeholder="Description" required>
+    <input name="price" type="number" min="0" placeholder="Price" required>
+    <input name="stock" type="number" min="0" placeholder="Stock" required>
+    <input name="emoji" placeholder="Emoji" value="🛍️">
+
+    <button class="btn">Add Product</button>
+
+</form>
+
+</div>
+
+<div class="panel">
+
+<h2>Products</h2>
+
+{% for p in products %}
+
+<p>
+    {{ p.name }} — ₹{{ p.price }}
+
+    <form method="POST" action="/admin/delete/{{ p.id }}">
+        <button>Delete</button>
+    </form>
+</p>
+
+{% endfor %}
+
+</div>
+
+<div class="panel">
+
+<h2>Orders</h2>
+
+{% for o in orders %}
+
+<p>
+    Order #{{ o.id }} — {{ o.username }} — ₹{{ o.total }}
+
+    <form method="POST" action="/admin/order/{{ o.id }}">
+        <select name="status">
+            <option>Placed</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+        </select>
+        <button>Update</button>
+    </form>
+</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

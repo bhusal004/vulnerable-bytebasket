@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Orders</h1>
+
+{% for order in orders %}
+
+<div class="panel">
+    <h3>Order #{{ order.id }}</h3>
+    <p>Status: {{ order.status }}</p>
+    <p>Customer: {{ order.full_name }}</p>
+    <p>Address: {{ order.address }}</p>
+
+    {% for item in details[order.id] %}
+        <p>{{ item.name }} × {{ item.quantity }}</p>
+    {% endfor %}
+
+    <b>Total: ₹{{ order.total }}</b>
+</div>
+
+{% else %}
+<p>No orders found.</p>
+{% endfor %}
+
+{% endblock %}

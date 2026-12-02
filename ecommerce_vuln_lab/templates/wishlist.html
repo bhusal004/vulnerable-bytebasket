@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Wishlist</h1>
+
+<div class="grid">
+
+{% for p in products %}
+
+<div class="card">
+    <div class="emoji">{{ p.emoji }}</div>
+    <h3>{{ p.name }}</h3>
+    <h3>₹{{ p.price }}</h3>
+
+    <form method="POST" action="/cart/add/{{ p.id }}">
+        <button class="btn">Add to Cart</button>
+    </form>
+</div>
+
+{% else %}
+<p>Your wishlist is empty.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}

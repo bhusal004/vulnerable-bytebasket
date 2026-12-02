@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ByteBasket Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="top">FREE DELIVERY ON DEMO ORDERS · BYTEBASKET</div>
+
+<header>
+    <a class="logo" href="/">byte<span>basket</span></a>
+
+    <form action="/" class="search">
+        <input name="q" placeholder="Search products...">
+        <button>Search</button>
+    </form>
+
+    <nav>
+        <a href="/">Shop</a>
+        <a href="/cart">Cart</a>
+
+        {% if session.get('user_id') %}
+            <a href="/wishlist">Wishlist</a>
+            <a href="/orders">Orders</a>
+            <a href="/profile">Account</a>
+
+            {% if session.get('role') == 'admin' %}
+                <a href="/admin">Admin</a>
+            {% endif %}
+
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <b>bytebasket</b>
+    <span>Demo e-commerce website</span>
+    <a href="/security-lab">Security Lab</a>
+</footer>
+
+</body>
+</html>

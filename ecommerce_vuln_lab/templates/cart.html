@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Shopping Cart</h1>
+
+{% if items %}
+
+<form method="POST" action="/cart/update">
+
+{% for item in items %}
+
+<div class="cart-item">
+    <span>{{ item.p.emoji }}</span>
+    <b>{{ item.p.name }}</b>
+    ₹{{ item.p.price }}
+
+    <input type="number"
+           name="qty_{{ item.p.id }}"
+           value="{{ item.q }}"
+           min="0"
+           max="{{ item.p.stock }}">
+
+    <b>₹{{ item.sub }}</b>
+
+    <button formaction="/cart/remove/{{ item.p.id }}"
+            formmethod="POST">
+        Remove
+    </button>
+</div>
+
+{% endfor %}
+
+<button class="btn">Update Cart</button>
+
+</form>
+
+<h2>Total: ₹{{ total }}</h2>
+<a href="/checkout" class="btn">Proceed to Checkout</a>
+
+{% else %}
+
+<h2>Your cart is empty!</h2>
+<a href="/" class="btn">Continue Shopping</a>
+
+{% endif %}
+
+{% endblock %}
